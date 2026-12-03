@@ -63,6 +63,7 @@ header img{width:clamp(120px,18vw,210px);height:auto;display:block}
 .sp{height:12px}
 .wa{display:flex;align-items:center;justify-content:center;min-height:44px;background:#fff;color:var(--blue);text-decoration:none;font-weight:900;font-size:14px;border-radius:10px;margin-top:auto}
 .wa:hover{background:#E8EDFB}
+.sz{margin:6px 0 2px;font-size:12px;font-weight:600;line-height:1.3;opacity:.9}
 .empty{padding:40px 0;font-weight:700}
 footer{background:var(--ink);margin-top:40px;padding:32px max(5vw,16px);text-align:center;font-weight:600}
 footer .big{font-weight:900;font-size:clamp(20px,3vw,28px);margin-bottom:6px}
@@ -128,7 +129,7 @@ function info(it){
 function card(it){
   const msg=encodeURIComponent(`Olá! Tenho interesse no ${it.b==='Outras marcas'?'':it.b+' '}${it.n} do catálogo Capacete Ilha São Luís.`);
   const ph=it.img?`<div class="ph${/^(x-|z-)/.test(it.img)?' wb':''}"><img loading="lazy" src="${it.img}" alt="${esc(it.b+' '+it.n)}"></div>`:`<div class="ph no"><img src="logo_azul.png" alt="">${esc(it.cat==='Capacetes'?'Capacete '+it.s:it.cat)}</div>`;
-  return `<article class="card">${ph}<div class="bd"><div class="br">${esc(it.b)}</div><div class="nm">${esc(it.n)}</div><div class="tg">${esc(info(it))||'&nbsp;'}</div><div class="now">${it.f?'<span class="apd">a partir de</span>':''}<small>R$</small>${brl(it.p)}</div>${it.vis?'<span class="vis">Não acompanha viseira colorida</span>':''}<div class="sp"></div><a class="wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener"><span class="lg">Chamar no&nbsp;</span>WhatsApp</a></div></article>`;
+  return `<article class="card">${ph}<div class="bd"><div class="br">${esc(it.b)}</div><div class="nm">${esc(it.n)}</div><div class="tg">${esc(info(it))||'&nbsp;'}</div><div class="now">${it.f?'<span class="apd">a partir de</span>':''}<small>R$</small>${brl(it.p)}</div><p class="sz">(para verificar disponibilidade de tamanho clique no botão abaixo)</p>${it.vis?'<span class="vis">Não acompanha viseira colorida</span>':''}<div class="sp"></div><a class="wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener"><span class="lg">Chamar no&nbsp;</span>WhatsApp</a></div></article>`;
 }
 const count=n=>`${n} ${n>1?'produtos':'produto'}`;
 function sec(id,title,desc,l){return `<section class="sec" id="${id}"><h2>${esc(title)}</h2><p class="d">${desc?esc(desc)+' · ':''}${count(l.length)}</p><div class="grid">${l.map(card).join('')}</div></section>`}
