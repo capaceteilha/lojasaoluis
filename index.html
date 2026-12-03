@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo Capacete Ilha São Luís</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: balcão da loja, direto e confiante, preço claro.
+IDEA: vitrine da loja: a logo da Capacete Ilha gravada no fundo, produtos flutuando em cartões de vidro.
+PICTURE: logo gigante em marca d'água fixa atrás da grade de produtos recortados.
+COLOUR and TYPE: azul da marca #0036D2 dominante, preto de apoio, branco translúcido. Archivo 900 nos preços.
+LAYOUT: faixa preta fixa, capa com logo, filtros (categoria, busca, marca, ordem), grade 2 colunas no celular e até 5 no computador.
+*/
+:root{color-scheme:light;--blue:#0036D2;--blue2:#002BA8;--ink:#0A0A0A;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blue);color:#fff;font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(logo_branco.png) center 58%/min(92vw,760px) auto no-repeat;opacity:.09}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.10),transparent 60%),radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.28),transparent 60%)}
+body>*{position:relative;z-index:1}
+.valid{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;text-align:center;padding:10px 16px;font-weight:800;font-size:clamp(14px,2.2vw,17px)}
+.valid a{color:#fff}
+.valid b{background:#fff;color:var(--ink);padding:2px 9px;border-radius:6px;white-space:nowrap}
+header{padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(20px,3vw,32px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1320px;margin:0 auto}
+header img{width:clamp(120px,18vw,210px);height:auto;display:block}
+.bf{font-weight:900;font-size:clamp(32px,5.6vw,74px);line-height:1;margin:0;letter-spacing:-.02em;text-transform:uppercase;background:var(--ink);border-radius:18px;padding:.26em .45em .22em;text-align:center;text-wrap:balance}
+.bf span{display:inline-block;background:var(--ink);border-radius:14px;padding:.1em .16em .06em;margin-top:.04em}
+.sub{margin:16px 0 0;font-size:clamp(16px,2vw,20px);font-weight:600;max-width:60ch}
+.dates{margin-top:18px;display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;background:#fff;color:var(--ink);border-radius:10px;padding:12px 16px;font-weight:900;font-size:clamp(17px,2.4vw,24px);text-decoration:none}
+.dates small{font-weight:600;font-size:14px;color:#444}
+.bar{max-width:1320px;margin:0 auto;padding:0 max(5vw,16px) 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{appearance:none;border:2px solid #fff;background:rgba(0,0,0,.12);color:#fff;font:700 15px Archivo,sans-serif;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.chip small{font-weight:600;opacity:.75;margin-left:4px}
+.chip[aria-pressed=true]{background:#fff;color:var(--blue)}
+.chip.mini{min-height:38px;padding:6px 13px;font-size:14px;border-width:1.5px}
+.sel,.srch{appearance:none;font:700 16px Archivo,sans-serif;min-height:44px;border-radius:999px;border:2px solid #fff;background-color:var(--ink);color:#fff;padding:9px 34px 9px 16px}
+.sel{background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 12px) 52%;background-size:6px 6px;background-repeat:no-repeat}
+.srch{flex:1 1 220px;padding-right:16px;background:#fff;color:var(--ink);border-color:#fff}
+.srch::placeholder{color:#666;font-weight:600}
+.chip:focus-visible,.sel:focus-visible,.srch:focus-visible,.wa:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sec{max-width:1320px;margin:0 auto;padding:8px max(5vw,16px)}
+.sec h2{font-weight:900;font-size:clamp(26px,4vw,40px);line-height:1.05;margin:22px 0 2px;text-transform:uppercase}
+.sec p.d{margin:0 0 14px;font-weight:600;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+.card{background:rgba(255,255,255,.10);backdrop-filter:blur(3px);border:1px solid rgba(255,255,255,.28);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.ph{aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:10px;background:#fff}
+.ph img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.14))}
+.ph.wb{background:#fff;padding:0}.ph.wb img{filter:none}
+.ph.no{flex-direction:column;gap:8px;color:var(--blue);font-weight:800;font-size:13px;text-align:center}
+.ph.no img{width:52%;height:auto;filter:none}
+.bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.br{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;opacity:.85}
+.nm{font-weight:700;font-size:15px;line-height:1.25;min-height:2.5em}
+.tg{font-size:13px;font-weight:600;opacity:.85}
+.now{margin-top:10px;font-weight:900;font-size:clamp(24px,3.4vw,31px);line-height:1;white-space:nowrap;letter-spacing:-.02em}
+.now .apd{display:block;font-size:12px;font-weight:700;letter-spacing:0;opacity:.85;margin-bottom:2px}
+.now small{font-size:.5em;font-weight:800;vertical-align:.45em;margin-right:2px}
+.vis{margin-top:8px;background:rgba(0,0,0,.35);border-radius:8px;padding:6px 8px;font-size:12px;font-weight:700;line-height:1.3;text-align:center}
+.sp{height:12px}
+.wa{display:flex;align-items:center;justify-content:center;min-height:44px;background:#fff;color:var(--blue);text-decoration:none;font-weight:900;font-size:14px;border-radius:10px;margin-top:auto}
+.wa:hover{background:#E8EDFB}
+.empty{padding:40px 0;font-weight:700}
+footer{background:var(--ink);margin-top:40px;padding:32px max(5vw,16px);text-align:center;font-weight:600}
+footer .big{font-weight:900;font-size:clamp(20px,3vw,28px);margin-bottom:6px}
+footer p{margin:6px auto;max-width:70ch;opacity:.9}
+footer a{color:#fff}
+@media(max-width:600px){header{grid-template-columns:1fr;gap:14px}header img{width:110px}.valid .lj{display:none}.wa .lg{display:none}.bd{padding:9px 10px 10px}.nm{font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sel{flex:1 1 140px}body::before{background-size:110vw auto}}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<div class="valid">Loja Capacete Ilha São Luís <span class="lj">· atendimento pelo WhatsApp</span> <a href="https://wa.me/5598987165833" target="_blank" rel="noopener"><b>(98) 98716-5833</b></a></div>
+<header>
+  <img src="logo_branco.png" alt="Capacete Ilha">
+  <div>
+    <h1 class="bf">Seu próximo rolê começa aqui</h1>
+    <p class="sub">Valores válidos para a loja física de São Luís (MA).</p>
+    <a class="dates" href="https://wa.me/5598987165833" target="_blank" rel="noopener">Chame no WhatsApp <small>tamanhos e cores na hora</small></a>
+  </div>
+</header>
+
+<div class="bar" id="chips"></div>
+<div class="bar" id="subchips"></div>
+<div class="bar" id="ctl">
+  <input class="srch" id="q" type="search" placeholder="Buscar modelo ou marca" aria-label="Buscar modelo ou marca" autocomplete="off">
+  <select class="sel" id="brand" aria-label="Marca"></select>
+  <select class="sel" id="view" aria-label="Organizar">
+    <option value="grupo">Separar por categoria</option>
+    <option value="marca">Separar por marca</option>
+    <option value="low">Menor preço</option>
+    <option value="high">Maior preço</option>
+    <option value="az">Ordem alfabética</option>
+  </select>
+</div>
+<main id="main"></main>
+<footer>
+  <div class="big">Capacete Ilha · São Luís</div>
+  <p>Fotos ilustrativas: cores, grafismos e tamanhos variam conforme o estoque da loja.</p>
+  <p>Preços de tabela da loja física de São Luís, sujeitos a alteração e à disponibilidade de estoque. Consulte tamanhos e cores pelo WhatsApp <a href="https://wa.me/5598987165833" target="_blank" rel="noopener">(98) 98716-5833</a> · Instagram <a href="https://instagram.com/capacete.ilha" target="_blank" rel="noopener">@capacete.ilha</a></p>
+</footer>
+<script>
+{
+const ITEMS=[{"id":"001","b":"AGV","n":"K1S VR46 Sky Racing Team","s":"Fechado","cat":"Capacetes","p":1799.9,"c":1,"vis":false,"img":"s-001.webp"},{"id":"002","b":"ASX","n":"City Arrow","s":"Fechado","cat":"Capacetes","p":499.99,"c":1,"vis":false,"img":"s-002.webp"},{"id":"003","b":"ASX","n":"City SV Solid (preto fosco e brilho)","s":"Fechado","cat":"Capacetes","p":599.9,"c":2,"vis":false,"img":"s-003.webp"},{"id":"004","b":"Fly","n":"Drive 2 Atitude","s":"Fechado","cat":"Capacetes","p":329.99,"c":1,"vis":false,"img":"z-004.webp"},{"id":"005","b":"FW3","n":"GTM Speed","s":"Fechado","cat":"Capacetes","p":399.9,"c":1,"vis":false,"img":"z-005.webp"},{"id":"006","b":"FW3","n":"GTX Rapid com óculos","s":"Fechado","cat":"Capacetes","p":549.9,"c":1,"vis":false,"img":"z-006.webp"},{"id":"007","b":"FW3","n":"GTX Star com óculos","s":"Fechado","cat":"Capacetes","p":599.9,"c":6,"vis":false,"img":"s-007.webp"},{"id":"008","b":"FW3","n":"GTN Fox / Eagle","s":"Fechado","cat":"Capacetes","p":399.9,"c":4,"vis":false,"img":"z-008.webp"},{"id":"009","b":"FW3","n":"GTN Fox com óculos","s":"Fechado","cat":"Capacetes","p":549.9,"c":1,"vis":false,"img":"z-009.webp"},{"id":"010","b":"GOW","n":"City","s":"Fechado","cat":"Capacetes","p":149.9,"c":2,"vis":false,"img":"s-010.webp"},{"id":"011","b":"GOW","n":"Infantil (Hero Girl, Fast Kids, Sweet)","s":"Fechado","cat":"Capacetes","p":129.9,"c":3,"vis":false,"img":"s-011.webp"},{"id":"012","b":"GOW","n":"Interlagos","s":"Fechado","cat":"Capacetes","p":139.9,"c":8,"vis":false,"img":"s-012.webp"},{"id":"013","b":"LS2","n":"OF616 Airflow II","s":"Aberto","cat":"Capacetes","p":699.9,"c":3,"vis":false,"img":"s-013.webp"},{"id":"014","b":"LS2","n":"FF358 Dreamcatcher","s":"Fechado","cat":"Capacetes","p":799.9,"c":1,"vis":false,"img":"c-122.4.webp"},{"id":"015","b":"LS2","n":"OF606 Drifter","s":"Escamoteável","cat":"Capacetes","p":1299.9,"c":1,"vis":false,"img":"x-124.webp"},{"id":"016","b":"LS2","n":"FF353 Jeans Titânio","s":"Fechado","cat":"Capacetes","p":799.9,"c":1,"vis":false,"img":"z-016.webp"},{"id":"017","b":"LS2","n":"FF353 Rapid (Monocolor, Stratus, Rokku, Xtreet)","s":"Fechado","cat":"Capacetes","p":699.99,"c":4,"vis":false,"img":"s-017.webp"},{"id":"018","b":"LS2","n":"FF358 Draze Black/White/Red","s":"Fechado","cat":"Capacetes","p":1199.9,"c":1,"vis":false,"img":"c-122.2.webp"},{"id":"019","b":"LS2","n":"FF358 Draze Grey/Green/Pink","s":"Fechado","cat":"Capacetes","p":799.99,"c":1,"vis":false,"img":"s-019.webp"},{"id":"020","b":"LS2","n":"FF358 Monocolor (Matte Black, Nardo Grey)","s":"Fechado","cat":"Capacetes","p":699.99,"c":2,"vis":false,"img":"z-020.webp"},{"id":"021","b":"LS2","n":"FF358 Pro (Airline, Moon)","s":"Fechado","cat":"Capacetes","p":899.9,"c":2,"vis":false,"img":"s-021.webp"},{"id":"022","b":"LS2","n":"FF358 Rafael Paschoalin Yellow","s":"Fechado","cat":"Capacetes","p":749.99,"c":1,"vis":false,"img":"s-022.webp"},{"id":"023","b":"LS2","n":"FF358 S (Digital, Striker)","s":"Fechado","cat":"Capacetes","p":799.9,"c":2,"vis":false,"img":"s-023.webp"},{"id":"024","b":"LS2","n":"FF358 Starwar Vermelho","s":"Fechado","cat":"Capacetes","p":1099.9,"c":1,"vis":false,"img":"c-122.8.webp"},{"id":"025","b":"LS2","n":"FF358 Tank Cam/Blk/Pur","s":"Fechado","cat":"Capacetes","p":1099.9,"c":1,"vis":false,"img":"s-025.webp"},{"id":"026","b":"LS2","n":"FF358 Tank Matte Black/Orange","s":"Fechado","cat":"Capacetes","p":699.99,"c":1,"vis":false,"img":"s-026.webp"},{"id":"028","b":"LS2","n":"FF358 Tribal Orange","s":"Fechado","cat":"Capacetes","p":799.99,"c":1,"vis":false,"img":"x-122.12.webp"},{"id":"030","b":"LS2","n":"FF358 Xdron Orange","s":"Fechado","cat":"Capacetes","p":799.9,"c":1,"vis":false,"img":"s-030.webp"},{"id":"031","b":"LS2","n":"FF358 Xdron Neon Orange","s":"Fechado","cat":"Capacetes","p":1200.0,"c":1,"vis":false,"img":"s-031.webp"},{"id":"032","b":"LS2","n":"FF810 Vigo (Shift, Sarbul)","s":"Fechado","cat":"Capacetes","p":799.9,"c":3,"vis":false,"img":"s-032.webp"},{"id":"033","b":"LS2","n":"FF810 Vigo (Spinn, Vision)","s":"Fechado","cat":"Capacetes","p":850.0,"c":2,"vis":false,"img":"s-033.webp"},{"id":"034","b":"LS2","n":"FF808 Stream II (Thunder, Road)","s":"Fechado","cat":"Capacetes","p":1099.9,"c":3,"vis":false,"img":"s-034.webp"},{"id":"035","b":"LS2","n":"FF808 Stream II Monocolor White","s":"Fechado","cat":"Capacetes","p":999.99,"c":1,"vis":false,"img":"s-035.webp"},{"id":"036","b":"LS2","n":"FF902 Scope Mask","s":"Escamoteável","cat":"Capacetes","p":1299.9,"c":1,"vis":false,"img":"c-135.webp"},{"id":"037","b":"LS2","n":"MX701 Explorer Frontier","s":"Big Trail","cat":"Capacetes","p":4399.99,"c":2,"vis":false,"img":"z-037.webp"},{"id":"038","b":"LS2","n":"MX702 Pioneer II Matte Black","s":"Off-road","cat":"Capacetes","p":1999.9,"c":1,"vis":false,"img":"z-038.webp"},{"id":"039","b":"New Liberty","n":"Liberty 3 Aberto Rosa","s":"Aberto","cat":"Capacetes","p":189.9,"c":1,"vis":false,"img":"z-039.webp"},{"id":"040","b":"Norisk","n":"Darth II (4 em 1)","s":"Escamoteável","cat":"Capacetes","p":699.99,"c":1,"vis":false,"img":"c-181.webp"},{"id":"041","b":"Norisk","n":"FF302 Soul II (Grand Prix, Italia, Reino Unido)","s":"Fechado","cat":"Capacetes","p":1199.9,"c":5,"vis":false,"img":"s-041.webp","f":1},{"id":"041b","b":"Norisk","n":"FF302 Soul (Loko Red, Control, Factor)","s":"Fechado","cat":"Capacetes","p":999.9,"c":3,"vis":false,"img":"c-182.webp","f":1},{"id":"042","b":"Norisk","n":"FF802 Razor","s":"Fechado","cat":"Capacetes","p":599.9,"c":10,"vis":false,"img":"s-042.webp","f":1},{"id":"043","b":"Norisk","n":"Flow","s":"Fechado","cat":"Capacetes","p":799.9,"c":8,"vis":false,"img":"s-043.webp"},{"id":"044","b":"Norisk","n":"Force II Kore Silver","s":"Escamoteável","cat":"Capacetes","p":899.99,"c":1,"vis":false,"img":"s-044.webp"},{"id":"045","b":"Norisk","n":"Orion (Denver, Free, Shine)","s":"Aberto","cat":"Capacetes","p":499.9,"c":4,"vis":false,"img":"s-045.webp"},{"id":"046","b":"Norisk","n":"Orion SV com óculos","s":"Aberto","cat":"Capacetes","p":649.9,"c":4,"vis":false,"img":"z-046.webp"},{"id":"047","b":"Norisk","n":"Route FF345","s":"Escamoteável","cat":"Capacetes","p":999.9,"c":3,"vis":false,"img":"z-047.webp"},{"id":"048","b":"Norisk","n":"Strada II","s":"Fechado","cat":"Capacetes","p":899.9,"c":3,"vis":false,"img":"s-048.webp"},{"id":"049r","b":"Norisk","n":"Rock Monocolor","s":"Fechado","cat":"Capacetes","p":999.9,"c":2,"vis":false,"img":"c-186.webp","f":1},{"id":"049v","b":"Norisk","n":"Vortex Monocolor Matte Black","s":"Escamoteável","cat":"Capacetes","p":800.0,"c":1,"vis":false,"img":"c-189.webp"},{"id":"049","b":"Origine","n":"Pista (Matt Black, Mugello)","s":"Fechado","cat":"Capacetes","p":749.9,"c":2,"vis":false,"img":"s-049.webp"},{"id":"050","b":"Peels","n":"Mirage F21 Classic","s":"Aberto","cat":"Capacetes","p":499.99,"c":1,"vis":false,"img":"s-050.webp"},{"id":"051","b":"Race Tech","n":"Hit","s":"Aberto","cat":"Capacetes","p":349.9,"c":7,"vis":false,"img":"s-051.webp"},{"id":"051o","b":"Race Tech","n":"One Monocolor Matte Black","s":"Fechado","cat":"Capacetes","p":299.9,"c":1,"vis":false,"img":"c-207.webp"},{"id":"051p","b":"Race Tech","n":"Play Fuzzy","s":"Aberto","cat":"Capacetes","p":329.9,"c":2,"vis":false,"img":"c-208.webp"},{"id":"052","b":"Race Tech","n":"Sector","s":"Fechado","cat":"Capacetes","p":449.99,"c":7,"vis":false,"img":"s-052.webp"},{"id":"052s","b":"Race Tech","n":"Signal (Stuff, Active)","s":"Escamoteável","cat":"Capacetes","p":599.9,"c":4,"vis":false,"img":"c-210.webp","f":1},{"id":"053","b":"Race Tech","n":"Volt","s":"Fechado","cat":"Capacetes","p":599.9,"c":5,"vis":false,"img":"s-053.webp"},{"id":"053f","b":"Race Tech","n":"Volt Fera","s":"Fechado","cat":"Capacetes","p":650.0,"c":2,"vis":false,"img":"z-053f.webp"},{"id":"054","b":"Texx","n":"Hunter Sólido Preto Fosco","s":"Fechado","cat":"Capacetes","p":600.0,"c":1,"vis":false,"img":"s-055.webp"},{"id":"055","b":"Texx","n":"Hunter Monocolor Matte Black","s":"Fechado","cat":"Capacetes","p":450.0,"c":1,"vis":false,"img":"s-055.webp"},{"id":"056","b":"Texx","n":"Strike Superstar","s":"Fechado","cat":"Capacetes","p":499.9,"c":2,"vis":false,"img":"s-056.webp"},{"id":"058","b":"Vallen","n":"Solid / Torn","s":"Fechado","cat":"Capacetes","p":249.9,"c":2,"vis":false,"img":"z-058.webp"},{"id":"059","b":"X11","n":"Crossover (Aventure, Solides)","s":"Big Trail","cat":"Capacetes","p":899.9,"c":2,"vis":false,"img":"z-059.webp"},{"id":"060","b":"X11","n":"SV Tech Pro Azul","s":"Fechado","cat":"Capacetes","p":799.99,"c":1,"vis":false,"img":"z-060.webp"},{"id":"061","b":"Alpinestars","n":"Camiseta Vermelha","s":"Camiseta","cat":"Roupas","p":179.99,"c":1,"vis":false,"img":"s-061.webp"},{"id":"062","b":"LS2","n":"Jaqueta Airy","s":"Jaqueta","cat":"Roupas","p":699.9,"c":1,"vis":false,"img":"s-062.webp"},{"id":"063","b":"LS2","n":"Jaqueta Breeze","s":"Jaqueta","cat":"Roupas","p":749.9,"c":1,"vis":false,"img":"s-063.webp"},{"id":"064","b":"LS2","n":"Jaqueta Zoom","s":"Jaqueta","cat":"Roupas","p":999.9,"c":2,"vis":false,"img":"s-064.webp"},{"id":"065","b":"Norisk","n":"Macacão NR SS Preto/Branco","s":"Macacão","cat":"Roupas","p":3999.99,"c":1,"vis":false,"img":"s-065.webp"},{"id":"066","b":"Texx","n":"Camiseta Segunda Pele Season","s":"Segunda pele","cat":"Roupas","p":99.9,"c":1,"vis":false,"img":"z-066.webp"},{"id":"067","b":"Texx","n":"Jaqueta Ronin Air V2","s":"Jaqueta","cat":"Roupas","p":499.9,"c":1,"vis":false,"img":"s-067.webp"},{"id":"068","b":"X11","n":"Blusa Climate 1","s":"Segunda pele","cat":"Roupas","p":119.9,"c":1,"vis":false,"img":"s-068.webp"},{"id":"069","b":"X11","n":"Blusa Climate 2","s":"Segunda pele","cat":"Roupas","p":139.99,"c":1,"vis":false,"img":"s-069.webp"},{"id":"070","b":"X11","n":"Jaqueta Guard 3 (masc. e fem.)","s":"Jaqueta","cat":"Roupas","p":599.9,"c":2,"vis":false,"img":"s-070.webp"},{"id":"071","b":"X11","n":"Jaqueta Super Air (masc. e fem.)","s":"Jaqueta","cat":"Roupas","p":449.9,"c":2,"vis":false,"img":"s-071.webp"},{"id":"079","b":"Alba","n":"Conjunto de chuva Europa PVC (masc. e fem.)","s":"Chuva","cat":"Roupas","p":199.99,"c":2,"vis":false,"img":"s-079.webp"},{"id":"080","b":"Pantaneiro","n":"Capa de chuva nylon","s":"Chuva","cat":"Roupas","p":199.9,"c":1,"vis":false,"img":"s-080.webp"},{"id":"081","b":"Pantaneiro","n":"Capa de chuva PVC","s":"Chuva","cat":"Roupas","p":129.9,"c":1,"vis":false,"img":"s-081.webp"},{"id":"082","b":"Outras marcas","n":"Conjunto de chuva nylon com gola","s":"Chuva","cat":"Roupas","p":209.9,"c":1,"vis":false,"img":"z-082.webp"},{"id":"072","b":"X11","n":"Luva Blackout 2","s":"Luva","cat":"Luvas","p":119.9,"c":1,"vis":false,"img":"s-072.webp"},{"id":"073","b":"X11","n":"Luva Blackout meio dedo","s":"Luva","cat":"Luvas","p":99.9,"c":1,"vis":false,"img":"s-073.webp"},{"id":"074","b":"X11","n":"Luva Drytech","s":"Luva","cat":"Luvas","p":179.9,"c":1,"vis":false,"img":"s-074.webp"},{"id":"075","b":"X11","n":"Luva Fit X","s":"Luva","cat":"Luvas","p":84.9,"c":1,"vis":false,"img":"s-075.webp"},{"id":"076","b":"X11","n":"Luva Fit X meio dedo","s":"Luva","cat":"Luvas","p":79.9,"c":1,"vis":false,"img":"s-076.webp","f":1},{"id":"077","b":"X11","n":"Luva Nitro 4","s":"Luva","cat":"Luvas","p":149.9,"c":1,"vis":false,"img":"s-077.webp"},{"id":"078","b":"X11","n":"Luva Route 2","s":"Luva","cat":"Luvas","p":259.99,"c":1,"vis":false,"img":"s-078.webp","f":1},{"id":"083","b":"Outras marcas","n":"Intercomunicador Y15","s":"Intercomunicador","cat":"Acessórios","p":100.0,"c":1,"vis":false,"img":"s-083.webp"},{"id":"084","b":"Outras marcas","n":"Capa de moto PVC forrada com feltro","s":"Capa","cat":"Acessórios","p":199.9,"c":1,"vis":false,"img":"s-084.webp"},{"id":"085","b":"Outras marcas","n":"Antena corta-pipa 2 estágios (guidão)","s":"Antena","cat":"Acessórios","p":29.9,"c":1,"vis":false,"img":"s-085.webp"},{"id":"086","b":"Outras marcas","n":"Antena corta-pipa 5 estágios (retrovisor)","s":"Antena","cat":"Acessórios","p":51.9,"c":1,"vis":false,"img":"s-086.webp"},{"id":"087","b":"Outras marcas","n":"Antena corta-pipa 6 estágios (guidão)","s":"Antena","cat":"Acessórios","p":54.9,"c":1,"vis":false,"img":"s-087.webp"},{"id":"088","b":"Outras marcas","n":"Cadeado espiral 12 x 100 cm","s":"Cadeado","cat":"Acessórios","p":38.0,"c":1,"vis":false,"img":"s-088.webp"},{"id":"089","b":"Outras marcas","n":"Cadeado 3,5 x 80 cm com corrente","s":"Cadeado","cat":"Acessórios","p":39.9,"c":1,"vis":false,"img":"s-089.webp"},{"id":"090","b":"Outras marcas","n":"Manopla","s":"Manopla","cat":"Acessórios","p":34.9,"c":1,"vis":false,"img":"s-090.webp"},{"id":"a01","b":"Outras marcas","n":"Rede elástica (média 35x35 e grande 42x42)","s":"Rede","cat":"Acessórios","p":15.0,"c":3,"vis":false,"img":"z-a01.webp","f":1},{"id":"091","b":"Vallen","n":"Viseira Vallen (cromada, fumê, transparente)","s":"Viseira","cat":"Viseiras e peças","p":69.9,"c":3,"vis":false,"img":"s-091.webp"},{"id":"093","b":"Outras marcas","n":"Narigueira universal","s":"Peça","cat":"Viseiras e peças","p":45.0,"c":1,"vis":false,"img":"s-093.webp"},{"id":"v01","b":"LS2","n":"Viseira FF358 / FW3 (transparente, camaleão, revo, dourada, arco-íris)","s":"Viseira","cat":"Viseiras e peças","p":45.0,"c":7,"vis":false,"img":"z-v01.webp","f":1},{"id":"v02","b":"LS2","n":"Viseira FF353 Rapid (dourada, revo vermelho)","s":"Viseira","cat":"Viseiras e peças","p":139.9,"c":2,"vis":false,"img":"z-v02.webp","f":1},{"id":"v03","b":"LS2","n":"Viseira Stream II FF808 Cromada Prata","s":"Viseira","cat":"Viseiras e peças","p":199.9,"c":1,"vis":false,"img":"z-v03.webp"},{"id":"v04","b":"Norisk","n":"Viseira Razor FF391 Arco-íris","s":"Viseira","cat":"Viseiras e peças","p":139.9,"c":1,"vis":false,"img":"z-v04.webp","f":1},{"id":"v05","b":"Norisk","n":"Viseira FF302 Soul (camaleão, rainbow)","s":"Viseira","cat":"Viseiras e peças","p":89.9,"c":2,"vis":false,"img":"z-v05.webp","f":1},{"id":"v06","b":"Norisk","n":"Viseira Flow Iridium Purple","s":"Viseira","cat":"Viseiras e peças","p":139.9,"c":1,"vis":false,"img":"z-v06.webp"},{"id":"v07","b":"Norisk","n":"Viseira Strada Camaleão","s":"Viseira","cat":"Viseiras e peças","p":79.99,"c":1,"vis":false,"img":"z-v07.webp"},{"id":"v08","b":"Race Tech","n":"Viseira Race Tech (Hit, One, Sector, Signal)","s":"Viseira","cat":"Viseiras e peças","p":89.9,"c":10,"vis":false,"img":"z-v08.webp","f":1},{"id":"v09","b":"AGV","n":"Viseira Blade / FW3 X Open (fumê, camaleão, cromada)","s":"Viseira","cat":"Viseiras e peças","p":59.9,"c":3,"vis":false,"img":"z-v09.webp","f":1},{"id":"v10","b":"ASX","n":"Viseira ASX Cristal","s":"Viseira","cat":"Viseiras e peças","p":79.9,"c":1,"vis":false,"img":"z-v10.webp"},{"id":"v11","b":"Fly","n":"Viseira Fly (F9, Drive 2, Young)","s":"Viseira","cat":"Viseiras e peças","p":45.0,"c":4,"vis":false,"img":"z-v11.webp","f":1},{"id":"v12","b":"GOW","n":"Viseira GOW Fumê","s":"Viseira","cat":"Viseiras e peças","p":13.0,"c":1,"vis":false,"img":"z-v12.webp"},{"id":"v13","b":"EBF","n":"Viseira EBF E0X Fumê","s":"Viseira","cat":"Viseiras e peças","p":59.9,"c":1,"vis":false,"img":"z-v13.webp"},{"id":"v14","b":"Helt","n":"Viseira Helt Polar Cristal","s":"Viseira","cat":"Viseiras e peças","p":59.9,"c":1,"vis":false,"img":"z-v14.webp"},{"id":"v15","b":"Peels","n":"Viseira Spike II (azul, camaleão, fumê, iridium)","s":"Viseira","cat":"Viseiras e peças","p":89.9,"c":4,"vis":false,"img":"z-v15.webp"},{"id":"v16","b":"Peels","n":"Viseira Icon Dourada","s":"Viseira","cat":"Viseiras e peças","p":129.9,"c":1,"vis":false,"img":"z-v16.webp"},{"id":"v17","b":"Origine","n":"Viseira Origine Dourada","s":"Viseira","cat":"Viseiras e peças","p":149.9,"c":1,"vis":false,"img":"z-v17.webp"},{"id":"v18","b":"Pro Tork","n":"Viseira Liberty Evo (cristal, fumê, camaleão)","s":"Viseira","cat":"Viseiras e peças","p":45.9,"c":3,"vis":false,"img":"z-v18.webp","f":1},{"id":"v19","b":"Taurus","n":"Viseira San Marino (cristal, fumê, azul, vermelha, espelhada, camaleão)","s":"Viseira","cat":"Viseiras e peças","p":8.0,"c":6,"vis":false,"img":"z-v19.webp","f":1},{"id":"v20","b":"Taurus","n":"Viseira F1R / Zarref V2 Cristal","s":"Viseira","cat":"Viseiras e peças","p":39.9,"c":2,"vis":false,"img":"z-v20.webp","f":1},{"id":"r01","b":"Várias marcas","n":"Reparos de viseira (ASX, FW3, LS2, Fly, EBF, New Liberty, Race Tech, Pro Tork)","s":"Reparo","cat":"Viseiras e peças","p":18.0,"c":11,"vis":false,"img":"z-r01.webp","f":1},{"id":"094","b":"Honda","n":"Frente Fan 160 / Titan 160 (várias cores)","s":"Peça","cat":"Peças para moto","p":269.9,"c":14,"vis":false,"img":"s-094.webp"},{"id":"095","b":"Honda","n":"Carenagem Pop 110i 2009/2023","s":"Peça","cat":"Peças para moto","p":425.0,"c":1,"vis":false,"img":"s-095.webp"},{"id":"p01","b":"Outras marcas","n":"Protetor de motor e carenagem (Biz, PCX 160, XR 300L, XTZ 150, CB 250 Twister, CB 300F, Crosser 150, Elite)","s":"Protetor","cat":"Peças para moto","p":439.9,"c":12,"vis":false,"img":"z-p01.webp","f":1},{"id":"p02","b":"Outras marcas","n":"Protetor traseiro / suporte de bolsa e baú","s":"Protetor","cat":"Peças para moto","p":299.9,"c":2,"vis":false,"img":"z-p02.webp","f":1},{"id":"p03","b":"Outras marcas","n":"Protetor de escapamento Yamaha Fluo 125","s":"Protetor","cat":"Peças para moto","p":149.9,"c":1,"vis":false,"img":"z-p03.webp"},{"id":"p04","b":"Outras marcas","n":"Pezinho de guidão com bucha","s":"Peça","cat":"Peças para moto","p":55.0,"c":1,"vis":false,"img":"z-p04.webp"},{"id":"p05","b":"Honda","n":"Rabeta lateral Fan 150","s":"Peça","cat":"Peças para moto","p":129.9,"c":1,"vis":false,"img":"z-p05.webp"}];
+const WA="5598987165833";
+const CATS=[["Capacetes","Fechados, escamoteáveis, big trail, abertos e off-road"],["Roupas","Jaquetas, macacão, camisetas, segunda pele e roupas de chuva"],["Botas","Touring, pista, off-road e dia a dia"],["Luvas","Para cidade, viagem, pista e trilha"],["Proteções","Coletes, joelheiras, cotoveleiras e protetores"],["Viseiras e peças","Viseiras, narigueiras e reparos para capacete"],["Acessórios","Intercomunicador, antenas, cadeados, capas e mais"],["Peças para moto","Frentes, carenagens, protetores e acessórios Honda e Yamaha"]];
+const HTYPES=["Fechado","Escamoteável","Big Trail","Aberto","Off-road"];
+const chips=document.getElementById('chips'),subchips=document.getElementById('subchips'),main=document.getElementById('main');
+const qEl=document.getElementById('q'),brandEl=document.getElementById('brand'),viewEl=document.getElementById('view');
+let cur='Todos',htype='Todos',brand='Todas',view='grupo',q='';
+const brl=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const slug=s=>norm(s).replace(/[^a-z0-9]+/g,'-');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const typeOrder=it=>it.cat==='Capacetes'?HTYPES.indexOf(it.s):0;
+ITEMS.forEach(it=>it.k=norm(it.b+' '+it.n+' '+it.s+' '+it.cat));
+const BRANDS=[...new Set(ITEMS.map(i=>i.b))].sort((a,b)=>a==='Outras marcas'?1:b==='Outras marcas'?-1:a.localeCompare(b,'pt'));
+brandEl.innerHTML='<option value="Todas">Todas as marcas</option>'+BRANDS.map(b=>`<option>${esc(b)}</option>`).join('');
+function info(it){
+  const parts=[];
+  if(it.cat==='Capacetes')parts.push(it.s);
+  if(it.c>1)parts.push(it.cat==='Capacetes'?`${it.c} cores/grafismos`:`${it.c} opções`);
+  return parts.join(' · ');
+}
+function card(it){
+  const msg=encodeURIComponent(`Olá! Tenho interesse no ${it.b==='Outras marcas'?'':it.b+' '}${it.n} do catálogo Capacete Ilha São Luís.`);
+  const ph=it.img?`<div class="ph${/^(x-|z-)/.test(it.img)?' wb':''}"><img loading="lazy" src="${it.img}" alt="${esc(it.b+' '+it.n)}"></div>`:`<div class="ph no"><img src="logo_azul.png" alt="">${esc(it.cat==='Capacetes'?'Capacete '+it.s:it.cat)}</div>`;
+  return `<article class="card">${ph}<div class="bd"><div class="br">${esc(it.b)}</div><div class="nm">${esc(it.n)}</div><div class="tg">${esc(info(it))||'&nbsp;'}</div><div class="now">${it.f?'<span class="apd">a partir de</span>':''}<small>R$</small>${brl(it.p)}</div>${it.vis?'<span class="vis">Não acompanha viseira colorida</span>':''}<div class="sp"></div><a class="wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener"><span class="lg">Chamar no&nbsp;</span>WhatsApp</a></div></article>`;
+}
+const count=n=>`${n} ${n>1?'produtos':'produto'}`;
+function sec(id,title,desc,l){return `<section class="sec" id="${id}"><h2>${esc(title)}</h2><p class="d">${desc?esc(desc)+' · ':''}${count(l.length)}</p><div class="grid">${l.map(card).join('')}</div></section>`}
+function renderChips(){
+  const n=c=>ITEMS.filter(i=>c==='Todos'||i.cat===c).length;
+  chips.innerHTML=['Todos',...CATS.map(c=>c[0]).filter(g=>n(g)>0)].map(g=>`<button class="chip" aria-pressed="${g===cur}" data-g="${g}">${g}<small>${n(g)}</small></button>`).join('');
+  subchips.hidden=cur!=='Capacetes';
+  subchips.innerHTML=cur!=='Capacetes'?'':['Todos',...HTYPES].map(t=>`<button class="chip mini" aria-pressed="${t===htype}" data-t="${t}">${t==='Todos'?'Todos os tipos':t}</button>`).join('');
+}
+function render(){
+  const words=norm(q).split(/\s+/).filter(Boolean);
+  const list=ITEMS.filter(it=>(cur==='Todos'||it.cat===cur)&&(cur!=='Capacetes'||htype==='Todos'||it.s===htype)&&(brand==='Todas'||it.b===brand)&&words.every(w=>it.k.includes(w)));
+  if(!list.length){main.innerHTML='<section class="sec"><p class="empty">Nenhum produto encontrado. Tente outra busca ou chame no WhatsApp: a gente confere na loja.</p></section>';return}
+  const byName=(a,b)=>typeOrder(a)-typeOrder(b)||a.b.localeCompare(b.b,'pt')||a.n.localeCompare(b.n,'pt');
+  if(view==='grupo') main.innerHTML=CATS.map(([g,desc])=>{const l=list.filter(it=>it.cat===g).sort(byName);return l.length?sec(slug(g),g,desc,l):''}).join('');
+  else if(view==='marca'){const bs=BRANDS.filter(b=>list.some(i=>i.b===b));main.innerHTML=bs.map(b=>sec('m-'+slug(b),b,'',list.filter(it=>it.b===b).sort((x,y)=>CATS.findIndex(c=>c[0]===x.cat)-CATS.findIndex(c=>c[0]===y.cat)||byName(x,y)))).join('')}
+  else{const l=[...list].sort((a,b)=>view==='low'?a.p-b.p:view==='high'?b.p-a.p:(a.b+' '+a.n).localeCompare(b.b+' '+b.n,'pt'));main.innerHTML=sec('todos',q?'Resultado da busca':'Todos os produtos','',l)}
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.g;htype='Todos';renderChips();render()});
+subchips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;htype=b.dataset.t;renderChips();render()});
+brandEl.addEventListener('change',()=>{brand=brandEl.value;render()});
+viewEl.addEventListener('change',()=>{view=viewEl.value;render()});
+let t;qEl.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{q=qEl.value.trim();render()},150)});
+renderChips();render();
+}
+</script>
+</body>
+</html>
